@@ -1,0 +1,54 @@
+/* Bütün atlasların paylaştığı iskelet: sıfırlama + şema motorunun renk kancaları.
+   Görünüşün tamamı her atlasın kendi stil.css dosyasındadır. */
+@view-transition{navigation:auto}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body,h1,h2,h3,h4,p,figure,dl,dd,ol,ul,pre{margin:0}
+ol,ul{padding:0;list-style:none}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+a{color:inherit}
+img,svg,canvas{display:block}
+[hidden]{display:none!important}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.atla{position:fixed;left:8px;top:-80px;z-index:999;padding:12px 16px;background:#000;color:#fff}
+.atla:focus{top:8px}
+h1,h2,h3{text-wrap:balance;overflow-wrap:break-word}
+dt,dd,figcaption{overflow-wrap:anywhere;min-width:0}
+
+.sema{min-width:0}
+.sema-kaydir{overflow-x:auto;overscroll-behavior-x:contain}
+.sema svg{height:auto;margin-inline:auto;overflow:visible}
+.sema text{font-family:var(--s-font,monospace);font-size:12px;fill:var(--s-yazi)}
+.sema .aktor{fill:var(--s-aktor);stroke:var(--s-aktor-c,none)}
+.sema .aktor-t{fill:var(--s-aktor-t);font-weight:600}
+.sema .omur{stroke:var(--s-cizgi);stroke-width:1.2;stroke-dasharray:var(--s-omur,3 4)}
+.ok{stroke-width:var(--s-kalin,1.8);fill:none}
+.k-q .ok{stroke:var(--s-istek)} .k-q .uc{fill:var(--s-istek)}
+.k-r .ok{stroke:var(--s-yanit);stroke-dasharray:6 4} .k-r .uc{fill:var(--s-yanit)}
+.k-e .ok{stroke:var(--s-olay)} .k-e .uc{fill:var(--s-olay)}
+.sema .etk{paint-order:stroke;stroke:var(--s-zemin);stroke-width:5px;stroke-linejoin:round}
+.sema .not{fill:var(--s-not);stroke:var(--s-cizgi)}
+.sema .kat{fill:var(--s-not);stroke:var(--s-cizgi)}
+.sema .kat-t{font-weight:600}
+.sema .kat-c{opacity:.8}
+.sema .bag{stroke:var(--s-cizgi);stroke-width:1.5}
+.sema .huc{fill:var(--s-aktor)} .sema .huc-t{fill:var(--s-aktor-t)}
+.sema .dur{fill:none;stroke:var(--s-olay);stroke-dasharray:3 3}
+.sema .jeton{fill:var(--s-jeton,var(--s-olay))}
+.sema .adim{transition:opacity .25s}
+.sema.oynuyor .adim:not(.simdi,.gecti){opacity:.45}
+.sema .simdi .kat,.sema .simdi .not{fill:var(--s-vurgu,var(--s-not));stroke:var(--s-jeton,var(--s-olay))}
+.sema .simdi .kat-t,.sema .simdi .kat-c,.sema .simdi .not-t{fill:var(--s-vurgu-t,var(--s-yazi))}
+.sema-kol{display:flex;align-items:center;gap:4px;margin-top:10px;font:12px/1.35 var(--s-font,monospace);color:var(--s-yazi)}
+.sema-kol button{flex:none;width:34px;height:34px;display:grid;place-items:center}
+.sema-kol button svg{width:14px;height:14px;fill:currentColor;margin:0}
+.sema-kol output{margin-left:6px;overflow-wrap:anywhere;min-width:0;min-height:2.7em;display:flex;align-items:center}
+.sema-anahtar{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:14px;font:13px/1.6 var(--s-font,monospace)}
+.sema-anahtar li{display:flex;align-items:center;gap:10px}.sema-anahtar svg{width:40px;height:12px}
+.tablo{overflow-x:auto}
+.tablo table{border-collapse:collapse;width:100%}
+.tablo th,.tablo td{text-align:left;vertical-align:top}
+.ornek{overflow-x:auto;tab-size:4}
+.ornek code{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}@view-transition{navigation:none}}
