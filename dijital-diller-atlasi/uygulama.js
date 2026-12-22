@@ -1,7 +1,7 @@
 (()=>{
 const {h,s,norm,durgun}=Atlas,$=i=>document.getElementById(i);
 /* katman: [ad, zemin, yazı, doku rengi, yazı genişliği %, ağırlık] — derine indikçe yazı sıkışır */
-const K={L6:["Bildirimsel diller","#cfe9b8","#14260c","#8fbf6a",150,480],L5:["Uygulama ve betik dilleri","#f0cf6b","#2a1c00","#c99a2b",134,520],L4:["Sistem ve GPU dilleri","#de7138","#1f0b00","#b04f1d",116,580],L3:["Ara diller ve bayt kod","#8d3f5e","#fff0f4","#6d2c47",98,640],L2:["Assembly","#40305f","#efe9ff","#584583",82,740],L1:["Makine kodu ve kodlamalar","#17151f","#e6e4ee","#312d42",68,780],L0:["Devre tanımlama","#ff4d12","#1d0500","#ff8a3c",56,760]};
+const K={L6:["Bildirimsel diller","#1b3020","#dcf0cf","#38593a",150,480],L5:["Uygulama ve betik dilleri","#46330e","#ffecb8","#74571c",134,520],L4:["Sistem ve GPU dilleri","#54200c","#ffe5d6","#7a371c",116,580],L3:["Ara diller ve bayt kod","#561f36","#ffe8ef","#77364f",98,640],L2:["Assembly","#2a1e44","#ece5ff","#443466",82,740],L1:["Makine kodu ve kodlamalar","#110f18","#e6e4ee","#2a2639",68,780],L0:["Devre tanımlama","#260a04","#ffd0b5","#7d2a0e",56,760]};
 const ORN={L6:"SQL, HTML, CSS, YAML",L5:"Python, Java, JS, Bash",L4:"C, C++, Rust, Zig, GLSL",L3:"LLVM IR, JVM, Wasm, eBPF",L2:"x86, ARM, RISC-V",L1:"opcode baytları, UTF-8",L0:"Verilog, VHDL, Chisel"};
 const SIRA=Object.keys(K);
 /* jeoloji haritalarındaki litoloji desenleri */

@@ -1,22 +1,22 @@
-/* Deniz haritası: sığlık mavileri, kıyı mürekkebi, denizcilik moru */
-:root{color-scheme:light;--k:#0e2530;--mg:#b5127f}
+/* Gece deniz haritası: koyu su, ışıyan kıyılar, denizcilik moru */
+:root{color-scheme:dark;--k:#e3f0f5;--mg:#ff6abf;--l:#0b1924}
 html,body{height:100%}
-body{background:#f4fafb;color:var(--k);font:400 16px/1.45 Archivo,sans-serif;overflow:hidden}
+body{background:#071019;color:var(--k);font:400 16px/1.45 Archivo,sans-serif;overflow:hidden}
 :focus-visible{outline:3px solid var(--mg);outline-offset:2px}
 #harita{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#harita:active{cursor:grabbing}#harita:focus-visible{outline-offset:-5px}
-.kartus{position:fixed;left:34px;top:34px;width:324px;max-height:calc(100% - 68px);overflow-y:auto;background:#fff;padding:20px 22px 14px;border:1.5px solid var(--k);outline:1.5px solid var(--k);outline-offset:4px;box-shadow:0 0 0 4px #fff}
+.kartus{position:fixed;left:34px;top:34px;width:324px;max-height:calc(100% - 68px);overflow-y:auto;background:var(--l);padding:20px 22px 14px;border:1.5px solid var(--k);outline:1.5px solid var(--k);outline-offset:4px;box-shadow:0 0 0 4px var(--l)}
 h1{white-space:nowrap;font:900 70px/.76 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.065em;text-transform:uppercase;margin:4px 0 16px -5px}
 .alt{font:italic 400 19px/1.3 Newsreader,serif}
 form{margin:16px 0 8px}
-#q{width:100%;height:46px;border:1.5px solid var(--k);background:#fff;padding:0 14px;font-size:16px;border-radius:0}
-#sonuc a,#levhalar a{display:grid;padding:8px 0 8px 22px;text-decoration:none;position:relative;border-bottom:1px solid #b9ccd3}
-#sonuc a::before,#levhalar a::before{content:"";position:absolute;left:0;top:12px;width:12px;height:12px;background:var(--r);border:1.5px solid var(--k);border-radius:50% 42% 55% 45%}
-#levhalar b{font-size:18px;font-weight:750;line-height:1.2}#levhalar span,#sonuc span{font-size:14px;line-height:1.35;color:#3a5562}
-#sonuc a:is(:hover,:focus),#levhalar a:is(:hover,:focus-visible){background:color-mix(in srgb,var(--r) 45%,#fff);outline-offset:-3px}
+#q{width:100%;height:46px;border:1.5px solid var(--k);background:var(--l);padding:0 14px;font-size:16px;border-radius:0}
+#sonuc a,#levhalar a{display:grid;padding:8px 0 8px 22px;text-decoration:none;position:relative;border-bottom:1px solid #2a4454}
+#sonuc a::before,#levhalar a::before{content:"";position:absolute;left:0;top:12px;width:12px;height:12px;background:var(--r);border:1.5px solid var(--l);border-radius:50% 42% 55% 45%}
+#levhalar b{font-size:18px;font-weight:750;line-height:1.2}#levhalar span,#sonuc span{font-size:14px;line-height:1.35;color:#a5bfcb}
+#sonuc a:is(:hover,:focus),#levhalar a:is(:hover,:focus-visible){background:color-mix(in srgb,var(--r) 28%,var(--l));outline-offset:-3px}
 .ariyor #levhalar{display:none}.yok{padding:12px 0}
 .kunye{font-size:14px;margin-top:10px}
-.olcek{position:fixed;right:34px;bottom:34px;display:flex;background:#fff;border:1.5px solid var(--k)}
-.olcek button{min-width:46px;height:46px;padding:0 14px;font-size:20px;font-weight:600;text-align:center}.olcek button+button{border-left:1.5px solid var(--k)}#tum{font-size:16px}.olcek button:hover{background:var(--mg);color:#fff}
+.olcek{position:fixed;right:34px;bottom:34px;display:flex;background:var(--l);border:1.5px solid var(--k)}
+.olcek button{min-width:46px;height:46px;padding:0 14px;font-size:20px;font-weight:600;text-align:center}.olcek button+button{border-left:1.5px solid var(--k)}#tum{font-size:16px}.olcek button:hover{background:var(--mg);color:#1c0412}
 @media (max-height:860px) and (min-width:861px){#levhalar span{display:none}#levhalar a{padding-block:7px}}
 @media (max-width:860px){
   body{overflow:auto}html,body{height:auto}

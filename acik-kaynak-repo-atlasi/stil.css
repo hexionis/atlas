@@ -1,5 +1,5 @@
 /* Kitaplık: koyu yeşil duvar, ince sarı raf, sırtı dil renginde kitaplar */
-:root{color-scheme:dark;--d:#0f3d2e;--dk:#0a2c21;--raf:#f2c230;--a:#eaf3ec;--soluk:#a9c7b6;--sp:"Sofia Sans XC",sans-serif;--k:clamp(16px,4vw,64px)}
+:root{color-scheme:dark;--d:#0a241b;--dk:#061811;--raf:#f2c230;--a:#eaf3ec;--soluk:#a9c7b6;--sp:"Sofia Sans XC",sans-serif;--k:clamp(16px,4vw,64px)}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 html{scroll-padding-top:90px}
 body{background:var(--d);color:var(--a);font:400 18px/1.5 "Zilla Slab",serif}
@@ -11,7 +11,7 @@ h1{font:900 clamp(64px,12.6vw,214px)/.78 var(--sp);letter-spacing:-.035em;color:
 .ust p{font-size:20px;line-height:1.4;max-width:38ch}
 .arac{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px var(--k);background:var(--dk);font:600 21px/1 var(--sp)}
 .arac>*:not(output,.gizli){height:46px;padding:0 16px;background:var(--d);border:0;color:var(--a)}
-.arac #q{flex:1 1 220px;min-width:0;background:var(--a);color:var(--dk);font-size:22px;color-scheme:light}.arac #q::placeholder{color:#4d6b5c}
+.arac #q{flex:1 1 220px;min-width:0;background:#143a2c;color:var(--a);font-size:22px}.arac #q::placeholder{color:#a9c7b6}
 .arac #raf{max-width:210px}.arac button:hover,.arac button[aria-pressed=true]{background:var(--raf);color:var(--dk)}
 #sayi{min-width:84px;text-align:right}
 #diller{display:flex;gap:2px;padding:0 var(--k) 14px;background:var(--dk);font:600 18px/1 var(--sp)}
@@ -26,7 +26,7 @@ h1{font:900 clamp(64px,12.6vw,214px)/.78 var(--sp);letter-spacing:-.035em;color:
 #raflar h2{font:900 clamp(38px,4.4vw,68px)/.9 var(--sp);letter-spacing:-.02em}
 #raflar header p{color:var(--soluk);max-width:72ch}#raflar header code{font:500 19px/1 var(--sp);color:var(--raf)}
 /* raf tahtası her 286 px'te bir */
-.raf{display:flex;flex-wrap:wrap;align-items:flex-end;padding:0 14px;margin-inline:-14px;background:repeating-linear-gradient(#0000 0 272px,var(--raf) 272px 280px,#07231a 280px 286px)}
+.raf{display:flex;flex-wrap:wrap;align-items:flex-end;padding:0 14px;margin-inline:-14px;background:repeating-linear-gradient(#0000 0 272px,var(--raf) 272px 280px,#03100b 280px 286px)}
 .raf li{height:286px;display:flex;align-items:flex-end;padding-bottom:14px}
 .kitap{width:var(--en);height:var(--boy);position:relative;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
 .sirt{position:absolute;inset:0;background:var(--r);color:var(--y);display:flex;align-items:center;justify-content:space-between;writing-mode:vertical-rl;padding:14px 0 10px;box-shadow:inset 3px 0 #ffffff30,inset -4px 0 #0000002e;overflow:hidden}
@@ -41,20 +41,20 @@ h1{font:900 clamp(64px,12.6vw,214px)/.78 var(--sp);letter-spacing:-.035em;color:
 .satir{display:none}
 /* liste görünümü */
 .liste .raf{display:block;background:none;padding:0;margin:0;columns:2;column-gap:56px}.liste .kitap{display:none}.liste .raf li{height:auto;padding:0;break-inside:avoid;display:block}
-.liste .satir{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;padding:12px 0;border-top:1px solid #3c6a57}
+.liste .satir{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;padding:12px 0;border-top:1px solid #2c5544}
 .satir a{font:500 25px/1.1 var(--sp);text-decoration:none;overflow-wrap:anywhere}.satir a i{font-style:normal;color:var(--soluk)}.satir a:hover b{color:var(--raf)}.satir span{grid-column:1}.satir em{grid-area:1/2;font:500 18px/1.4 var(--sp);color:var(--soluk)}
 
-dialog{border:0;padding:0;margin:auto;width:min(880px,calc(100vw - 24px));max-height:92svh;background:none;color:#14231c;overflow:visible;color-scheme:light}
+dialog{border:0;padding:0;margin:auto;width:min(880px,calc(100vw - 24px));max-height:92svh;background:none;color:var(--a);overflow:visible}
 dialog[open]{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr)}
-dialog::backdrop{background:#061a13d9}
+dialog::backdrop{background:#020a07e6}
 .kapak{background:var(--r);color:var(--y);padding:30px 28px;display:flex;flex-direction:column;gap:16px;min-height:440px;box-shadow:inset 14px 0 #0003;padding-left:40px}
 .kapak i{font:500 24px/1 var(--sp)}.kapak b{font:900 clamp(40px,6vw,76px)/.84 var(--sp);letter-spacing:-.02em;overflow-wrap:anywhere}.kapak span{margin-top:auto;font:700 26px/1 var(--sp)}
-.kart{background:#f7faf6;padding:30px 34px;display:flex;flex-direction:column;overflow:auto;max-height:92svh}
-.kart h2{font:600 30px/1.1 "Zilla Slab",serif;overflow-wrap:anywhere}.sahip{color:#4d6b5c}.ozet{font-size:21px;line-height:1.4;margin:18px 0 20px}
-.kart dl{border-top:2px solid #c8342b}.kart dl div{display:grid;grid-template-columns:80px minmax(0,1fr);padding:9px 0;border-bottom:1px solid #a7c4d8}.kart dt{color:#4d6b5c}.kart code{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
-.git{align-self:flex-start;margin:22px 0;background:#0f3d2e;color:#fff;text-decoration:none;font-weight:600;padding:12px 22px}.git:hover{background:var(--raf);color:var(--dk)}
+.kart{background:#103024;padding:30px 34px;display:flex;flex-direction:column;overflow:auto;max-height:92svh}
+.kart h2{font:600 30px/1.1 "Zilla Slab",serif;overflow-wrap:anywhere}.sahip{color:var(--soluk)}.ozet{font-size:21px;line-height:1.4;margin:18px 0 20px}
+.kart dl{border-top:2px solid var(--raf)}.kart dl div{display:grid;grid-template-columns:80px minmax(0,1fr);padding:9px 0;border-bottom:1px solid #2c5544}.kart dt{color:var(--soluk)}.kart code{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+.git{align-self:flex-start;margin:22px 0;background:var(--a);color:var(--dk);text-decoration:none;font-weight:600;padding:12px 22px}.git:hover{background:var(--raf);color:var(--dk)}
 .kart nav{margin-top:auto;display:flex;justify-content:space-between;gap:16px;font:600 20px/1.2 var(--sp)}.kart nav button{padding:8px 0}.kart nav button:hover{text-decoration:underline}
-.kart :focus-visible{outline-color:#0f3d2e}
+.kart :focus-visible{outline-color:var(--raf)}
 .kapat{position:absolute;right:0;top:-46px;color:#fff;font:700 22px/1 var(--sp);padding:10px 0}
 @media (prefers-reduced-motion:no-preference){dialog[open] .kapak{animation:cek .42s cubic-bezier(.2,.8,.2,1)}dialog[open] .kart{animation:kart .42s .08s cubic-bezier(.2,.8,.2,1) both}@keyframes cek{from{transform:translateY(80px) scaleX(.2)}}@keyframes kart{from{transform:translateX(-60px);clip-path:inset(0 100% 0 0)}}}
 footer{background:var(--dk);color:var(--soluk);padding:36px var(--k);font-size:16px}footer{max-width:none}
