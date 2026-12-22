@@ -50,7 +50,7 @@
 <template id="t-karsilastirma">
   <h2>Dört komut kümesi yan yana</h2>
   <p>Bu atlasta en sık geçen dört mimarinin temel özellikleri. Hepsi aynı C kodunu çalıştırabilir; farklar derleyicinin ürettiği komutlarda ve donanımın karmaşıklığındadır.</p>
-  <div class="tablo" tabindex="0"><table>
+  <div class="tablo" tabindex="0" role="region" aria-label="Dört komut kümesi yan yana tablosu"><table>
         <thead><tr><th>Mimari</th><th>Tür</th><th>Komut uzunluğu</th><th>Genel amaçlı yazmaç</th><th>Bayt sırası</th><th>Tipik kullanım</th></tr></thead>
         <tbody>
           <tr><td>x86-64</td><td>CISC, bellek işlenenli komutlar</td><td>1–15 bayt, değişken</td><td>16 (APX uzantısıyla 32)</td><td>Little-endian</td><td>Masaüstü, dizüstü, sunucu</td></tr>
@@ -64,7 +64,7 @@
   <h2>Erişim süreleri</h2>
   <p>Bellek hiyerarşisinin her katmanı bir öncekinden yaklaşık bir büyüklük mertebesi yavaştır. Çubuklar logaritmiktir: her çizgi on kat. Çevrim sütunu 4 GHz'lik bir çekirdek varsayar (1 çevrim = 0,25 ns).</p>
   <div id="g-log"></div>
-  <div class="tablo" tabindex="0"><table>
+  <div class="tablo" tabindex="0" role="region" aria-label="Erişim süreleri tablosu"><table>
         <thead><tr><th>Katman</th><th>Tipik boyut</th><th>Gecikme</th><th>Çevrim (4 GHz)</th><th>Teknoloji</th></tr></thead>
         <tbody>
           <tr><td>Yazmaç</td><td class="num">yüzlerce bayt</td><td class="num">&lt; 0,3 ns</td><td class="num">0–1</td><td>Flip-flop / SRAM</td></tr>

@@ -17,7 +17,7 @@ const ADALAR=[
  ["dijital-diller-atlasi","Dijital Diller","#f3cf5a",860,500,285],
 ];
 let t0=20261222;const rnd=()=>{t0|=0;t0=t0+0x6D2B79F5|0;let t=Math.imul(t0^t0>>>15,1|t0);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const P=Array.from({length:512},()=>rnd()),g=(x,y)=>P[(P[x&255]*255+y|0)&511];
+const P=Array.from({length:512},()=>rnd()),g=(x,y)=>P[Math.trunc(P[x&255]*255+y)&511];
 const yum=t=>t*t*(3-2*t);
 const gur=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=yum(x-i),v=yum(y-j);return(g(i,j)*(1-u)+g(i+1,j)*u)*(1-v)+(g(i,j+1)*(1-u)+g(i+1,j+1)*u)*v};
 const fbm=(x,y)=>gur(x,y)*.5+gur(x*2.1,y*2.1)*.27+gur(x*4.3,y*4.3)*.15+gur(x*9,y*9)*.08;
@@ -39,22 +39,22 @@ for(const [slug,ad,renk,cx,cy,R] of ADALAR){
     v=v*1.15-.62+(fbm(x/150+cx,y/150+cy)-.5)*1.25*Math.min(1,v*2.2);
     yk[j*NX+i]=v;const k=j*NX+i;if(v>yuk[k])yuk[k]=v}
   /* yerleşimler: karada, birbirinden uzak, kendi bölgesinde */
-  const D=Delaunay.from(kat.map(c=>[c.x,c.y])),kara=(x,y)=>{const i=x/A|0,j=y/A|0;return i>=0&&j>=0&&i<NX&&j<NY?yk[j*NX+i]:-9};
+  const D=Delaunay.from(kat.map(c=>[c.x,c.y])),kara=(x,y)=>{const i=Math.trunc(x/A),j=Math.trunc(y/A);return i>=0&&j>=0&&i<NX&&j<NY?yk[j*NX+i]:-9};
   const aday=kat.map(()=>[]);
   for(let n=0;n<60000;n++){const x=cx+(rnd()*2-1)*R*1.8,y=cy+(rnd()*2-1)*R*1.5;if(kara(x,y)>.09)aday[D.find(x,y)].push([x,y])}
   kat.forEach((c,i)=>{const sec=[],h=aday[i];
-    c.t.forEach(()=>{let en=null,ed=-1;for(let k=0;k<70&&h.length;k++){const p=h[rnd()*h.length|0];let d=1e9;for(const q of sec)d=Math.min(d,((p[0]-q[0])/1.8)**2+(p[1]-q[1])**2);if(d>ed){ed=d;en=p}}if(en)sec.push(en)});
+    c.t.forEach(()=>{let en=null,ed=-1;for(let k=0;k<70&&h.length;k++){const p=h[Math.trunc(rnd()*h.length)];let d=1e9;for(const q of sec)d=Math.min(d,((p[0]-q[0])/1.8)**2+(p[1]-q[1])**2);if(d>ed){ed=d;en=p}}if(en)sec.push(en)});
     if(sec.length<c.t.length)console.log("UYARI yer kalmadı",slug,c.id,sec.length,c.t.length);
     const m=h.reduce((s,p)=>[s[0]+p[0]/h.length,s[1]+p[1]/h.length],[0,0]);c.o=m.map(Math.round);
     c.p=c.t.map((t,k)=>[t[0],t[1],...sec[k].map(Math.round)])});
   /* il sınırları: karaya kırpılmak üzere Voronoi ağı */
-  const vor=D.voronoi([cx-R*2,cy-R*2,cx+R*2,cy+R*2]).render().replace(/(\d+\.\d)\d+/g,"$1");
+  const vor=D.voronoi([cx-R*2,cy-R*2,cx+R*2,cy+R*2]).render().replace(/(\.\d)\d+/g,"$1");
   const ks=contours().size([NX,NY]).thresholds([0,.22,.46,.74,1.05])([...yk]);
   cik.push({slug,ad,renk,x:cx,y:cy,r:R,kara:yol(ks[0]),egri:ks.slice(1).map(yol).filter(Boolean),sinir:vor,k:kat.map(c=>({id:c.id,n:c.n,o:c.o,t:c.p}))});
 }
 const dz=contours().size([NX,NY]).thresholds([-.5,-.3,-.13])([...yuk]).map(yol);
 /* iskandil sayıları */
-const isk=[];for(let j=40;j<H;j+=88)for(let i=40;i<W;i+=118){const x=i+rnd()*60,y=j+rnd()*46,v=yuk[(y/A|0)*NX+(x/A|0)];if(v<-.16)isk.push([x|0,y|0,Math.round(4+(-v)*62+rnd()*9)])}
+const isk=[];for(let j=40;j<H;j+=88)for(let i=40;i<W;i+=118){const x=i+rnd()*60,y=j+rnd()*46,v=yuk[Math.trunc(y/A)*NX+Math.trunc(x/A)];if(v<-.16)isk.push([Math.trunc(x),Math.trunc(y),Math.round(4+(-v)*62+rnd()*9)])}
 /* deniz yolları: aynı adı taşıyan kavramlar */
 const ek={};cik.filter(a=>a.slug!=="acik-kaynak-repo-atlasi").forEach((a,ai)=>a.k.forEach(k=>k.t.forEach(t=>t[1].toLocaleLowerCase("tr").split(/ · | \/ |, /).forEach(n=>{n=n.replace(/2$/,"");if(n.length>2)(ek[n]=ek[n]||[]).push([ai,t[2],t[3],a.slug,t[0]])}))));
 const yollar=[];for(const [n,l] of Object.entries(ek))for(let i=0;i<l.length;i++)for(let j=i+1;j<l.length;j++)if(l[i][0]!==l[j][0])yollar.push([n,l[i][1],l[i][2],l[j][1],l[j][2]]);

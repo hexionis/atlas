@@ -58,10 +58,10 @@ function cek(x,degis){
   if(!F.open)F.showModal();else if(degis)(F.querySelector(`[data-y=${degis}]`)||F.querySelector(".git")).focus();
   history.replaceState(null,"","#"+x.n);
 }
-F.addEventListener("close",()=>{su&&su.e.classList.remove("cekili");su&&su.e.focus({preventScroll:true});su=null;history.replaceState(null,"",location.pathname)});
+F.addEventListener("close",()=>{su?.e.classList.remove("cekili");su?.e.focus({preventScroll:true});su=null;history.replaceState(null,"",location.pathname)});
 F.addEventListener("click",e=>{if(e.target===F)F.close()});
 F.addEventListener("keydown",e=>{if(e.key==="ArrowRight")F.querySelector("[data-y=s]")?.click();if(e.key==="ArrowLeft")F.querySelector("[data-y=o]")?.click()});
-$("rasgele").onclick=()=>{const g=HEP.filter(x=>!x.li.hidden);if(g.length){const x=g[Math.random()*g.length|0];x.e.scrollIntoView({block:"center",behavior:"instant"});cek(x)}};
+$("rasgele").onclick=()=>{const g=HEP.filter(x=>!x.li.hidden);if(g.length){const x=g[Math.trunc(Math.random()*g.length)];x.e.scrollIntoView({block:"center",behavior:"instant"});cek(x)}};
 function rota(){const k=decodeURIComponent(location.hash.slice(1)),x=k.includes("/")&&HEP.find(x=>x.n===k);if(x){x.li.scrollIntoView({block:"center",behavior:"instant"});cek(x)}else if(k)document.getElementById(k)?.scrollIntoView()}
 addEventListener("hashchange",rota);rota();
 })();

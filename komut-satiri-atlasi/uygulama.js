@@ -1,5 +1,5 @@
 (()=>{
-const {h,s,norm,sema,terim,puan,durgun}=Atlas,$=i=>document.getElementById(i);
+const {h,norm,sema,terim,puan,durgun}=Atlas,$=i=>document.getElementById(i);
 const SEMA={kw:7.6,r:0,jeton:(v,s)=>s("path",{d:"M-5-9H5V9H-5z"},v)};
 $("g-sema").append(sema({k:"stack",l:["Okuma|satır düzenleyici, geçmiş","Sözcüklere ayırma|tırnaklar, operatörler","Genişletme|{ }  ~  $VAR  $( )  $(( ))","Sözcük bölme ve glob|IFS · * ? [ ]","Yönlendirme ve borular|>  <  2>&1  |","Komut arama|alias · yerleşik · PATH","fork + execve|yeni süreç","wait|çıkış kodu → $?"]},SEMA),Atlas.anahtar("istek, çağrı, girdi","yanıt, çıktı","sinyal, hata, uyarı"));
 const EK=[["kabuklar","Kabuklar"],["modern","Modern araçlar"],["kisayollar","Kısayollar"]];

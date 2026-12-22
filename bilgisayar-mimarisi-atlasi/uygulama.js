@@ -1,10 +1,10 @@
 (()=>{
-const {h,s,norm,sema,terim,puan,durgun}=Atlas,$=i=>document.getElementById(i);
+const {h,norm,sema,terim,puan,durgun}=Atlas,$=i=>document.getElementById(i);
 /* maske katmanları: Mead & Conway renkleri */
 const KAT={temel:["#ffd21f","nwell"],cekirdek:["#ff3b4e","poly"],isa:["#e8e9ee","pad"],boru:["#2fdc5c","diffusion"],bellek:["#3f7bff","metal 1"],sanal:["#c04dff","metal 2"],gc:["#ff8a1f","contact"],cok:["#19d3e6","metal 3"],olcum:["#ff5fb0","probe"]};
 const zar=$("zar"),lev=$("levha"),hucre={};
 const tuval=h("canvas",{"aria-hidden":"true"});zar.append(tuval);
-const karma=t=>[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+const karma=t=>[...t].reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,7);
 const TAB=[["gecikmeler","Erişim süreleri","olcum"],["karsilastirma","ISA tablosu","isa"]];
 CATS.forEach(c=>{
   const b=h("section.blok",{"data-c":c.id,style:{"--k":KAT[c.id][0],"grid-area":c.id}},h("h2",c.n));
@@ -44,7 +44,11 @@ function ac(id,odak){
     document.title="Bilgisayar Mimarisi Atlası";
   }
   lev.scrollTop=0;
-  if(odak){lev.focus({preventScroll:true});if(innerWidth<=960)lev.scrollIntoView({behavior:"smooth"});darbe(c)}
+  if(odak){
+    lev.focus({preventScroll:true});
+    if(innerWidth<=960)lev.scrollIntoView({behavior:"smooth"});
+    darbe(c);
+  }
 }
 function log(){
   /* ns cinsinden orta değerler; ölçek 0,1 ns → 10 ms (8 on kat) */
@@ -76,7 +80,7 @@ function boya(t){
 }
 let calis=0,sonD=0;
 function kare(t){
-  if(t-sonD>160&&!document.hidden){sonD=t;const w=teller[Math.random()*teller.length|0];if(w)dar.push({w,t,g:Math.random()<.4})}
+  if(t-sonD>160&&!document.hidden){sonD=t;const w=teller[Math.trunc(Math.random()*teller.length)];if(w)dar.push({w,t,g:Math.random()<.4})}
   boya(t);if(calis)requestAnimationFrame(kare);
 }
 function darbe(c){if(durgun)return;const n=performance.now();teller.filter(w=>w.a===c||w.b===c).forEach((w,i)=>{for(let k=0;k<3;k++)dar.push({w,t:n+k*160+i*20,g:w.b===c})})}
@@ -87,7 +91,7 @@ if(!durgun)new IntersectionObserver(e=>{const g=e[0].isIntersecting;if(g&&!calis
 const kn=$("konum");
 zar.addEventListener("pointermove",e=>{const r=zar.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
   const b=e.target.closest(".blok");
-  kn.textContent=`${b?KAT[b.dataset.c][1]:"kanal"}  X ${(x*8.4|0)}  Y ${(y*8.4|0)} µm`});
+  kn.textContent=`${b?KAT[b.dataset.c][1]:"kanal"}  X ${Math.trunc(x*8.4)}  Y ${Math.trunc(y*8.4)} µm`});
 
 const q=$("q");
 q.addEventListener("input",()=>{
@@ -101,7 +105,8 @@ q.addEventListener("keydown",e=>{if(e.key==="Enter"&&q.dataset.en)location.hash=
 document.addEventListener("keydown",e=>{
   if(/INPUT|PRE/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey||!secili)return;
   const i=sira.indexOf(secili);if(i<0)return;
-  if(e.key==="ArrowRight"&&sira[i+1])location.hash=sira[i+1];if(e.key==="ArrowLeft"&&i)location.hash=sira[i-1];
+  if(e.key==="ArrowRight"&&sira[i+1])location.hash=sira[i+1];
+  if(e.key==="ArrowLeft"&&i)location.hash=sira[i-1];
 });
 ac(decodeURIComponent(location.hash.slice(1)));
 })();

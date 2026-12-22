@@ -46,7 +46,7 @@
   </section>
   <div id="asamalar"></div>
 </main>
-<template id="t-loader"><div class="ek" id="onyukleyiciler"><h3>Önyükleyiciler yan yana</h3><p>Hangi önyükleyicinin nerede çalıştığına dair kısa bir rehber. Hepsi aynı işi yapar: çekirdeği ve initramfs'i belleğe koyup çekirdeği başlatmak.</p><div class="tablo" tabindex="0"><table>
+<template id="t-loader"><div class="ek" id="onyukleyiciler"><h3>Önyükleyiciler yan yana</h3><p>Hangi önyükleyicinin nerede çalıştığına dair kısa bir rehber. Hepsi aynı işi yapar: çekirdeği ve initramfs'i belleğe koyup çekirdeği başlatmak.</p><div class="tablo" tabindex="0" role="region" aria-label="Önyükleyiciler yan yana tablosu"><table>
         <thead><tr><th>Önyükleyici</th><th>Ürün yazılımı</th><th>Okuyabildiği dosya sistemleri</th><th>Yapılandırma</th><th>Öne çıkan özellik</th></tr></thead>
         <tbody>
           <tr><td>GRUB 2</td><td>BIOS ve UEFI</td><td>FAT, ext4, btrfs, XFS ve daha fazlası; LUKS (sınırlı)</td><td><code>grub-mkconfig</code> ile üretilen grub.cfg</td><td>En esnek ve en yaygın; kendi kabuğu var</td></tr>
@@ -56,7 +56,7 @@
           <tr><td>U-Boot</td><td>Gömülü kartlar (Arm, RISC-V)</td><td>FAT, ext4; ağdan TFTP</td><td>Ortam değişkenleri, <code>extlinux.conf</code>, boot.scr</td><td>DRAM'i başlatabilir, UEFI arayüzü de sunar</td></tr>
         </tbody>
       </table></div></div></template>
-<template id="t-systemd"><div class="ek" id="zaman"><h3>Açılış zaman çizelgesi</h3><p>systemd-analyze açılışı beş parçaya böler. Süreler donanıma göre çok değişir; aşağıdakiler hızlı bir NVMe diske sahip tipik bir masaüstü içindir.</p><div class="tablo" tabindex="0"><table>
+<template id="t-systemd"><div class="ek" id="zaman"><h3>Açılış zaman çizelgesi</h3><p>systemd-analyze açılışı beş parçaya böler. Süreler donanıma göre çok değişir; aşağıdakiler hızlı bir NVMe diske sahip tipik bir masaüstü içindir.</p><div class="tablo" tabindex="0" role="region" aria-label="Açılış zaman çizelgesi tablosu"><table>
         <thead><tr><th>Aşama</th><th>Ne olur</th><th>Kim çalışır</th><th>Tipik süre</th><th>Kısaltmak için</th></tr></thead>
         <tbody>
           <tr><td>firmware</td><td>Güç, POST, bellek eğitimi, cihaz tarama</td><td>UEFI</td><td class="num">2–15 s</td><td>Hızlı önyükleme ayarı, gereksiz önyükleme cihazlarını kapatmak</td></tr>

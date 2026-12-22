@@ -19,7 +19,9 @@ function tum(){ /* bütün adalar kartuşun sağında kalan alana sığar */
 function boyut(){
   const r=tv.getBoundingClientRect(),ilk=!W,tam=Math.abs(v.k-k0)<.001;W=r.width;H=r.height;D=Math.min(2,devicePixelRatio||1);
   tv.width=W*D;tv.height=H*D;sol=innerWidth>860?$("levhalar").getBoundingClientRect().right+10:0;
-  const t=tum();k0=t.k;if(ilk||tam)v=t;ciz();
+  const t=tum();k0=t.k;
+  if(ilk||tam)v=t;
+  ciz();
 }
 function yaz(t,x,y,f,renk,hale,ara){c.font=f;c.letterSpacing=(ara||0)+"px";if(hale){c.lineWidth=4;c.strokeStyle=hale;c.lineJoin="round";c.strokeText(t,x,y)}c.fillStyle=renk;c.fillText(t,x,y)}
 function gul(x,y,r){ /* pusula gülü */
@@ -125,5 +127,5 @@ q.addEventListener("input",()=>{const s=norm(q.value.trim());so.hidden=!s;docume
 q.addEventListener("keydown",e=>{if(e.key==="Enter")so.querySelector("a")?.click();if(e.key==="ArrowDown"){e.preventDefault();so.querySelector("a")?.focus()}if(e.key==="Escape"){q.value="";q.dispatchEvent(new Event("input"))}});
 so.addEventListener("keydown",e=>{const l=e.target.closest("li");if(e.key==="ArrowDown"){e.preventDefault();l.nextSibling?.firstChild.focus()}if(e.key==="ArrowUp"){e.preventDefault();(l.previousSibling?.firstChild||q).focus()}});
 new ResizeObserver(boyut).observe(tv);
-Promise.all(["800 20px Archivo","italic 12px Newsreader"].map(f=>document.fonts.load(f,"ğA1"))).then(boyut);
+Promise.all(["800 20px Archivo","italic 12px Newsreader"].map(f=>document.fonts.load(f,"ğA1"))).then(boyut,()=>{});
 })();

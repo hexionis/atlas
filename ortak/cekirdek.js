@@ -6,9 +6,8 @@ const norm=s=>s.toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f
 
 /* h("div.sinif#id",{oznitelik},...çocuklar) */
 function h(sec,oz,...cocuk){
-  const [,ad,rest]=sec.match(/^([\w-]*)(.*)$/);
-  const e=document.createElement(ad||"div");
-  rest.replace(/([.#])([\w-]+)/g,(_,t,v)=>t==="."?e.classList.add(v):e.id=v);
+  const e=document.createElement(sec.split(/[.#]/,1)[0]||"div");
+  sec.replace(/([.#])([\w-]+)/g,(_,t,v)=>t==="."?e.classList.add(v):e.id=v);
   if(oz&&(typeof oz!=="object"||oz.nodeType||Array.isArray(oz))){cocuk.unshift(oz);oz=null}
   for(const k in oz||{}){const v=oz[k];if(v==null||v===false)continue;
     if(k.startsWith("on"))e.addEventListener(k.slice(2),v);
@@ -162,7 +161,10 @@ const dizge=t=>norm([t.a,t.f,t.tr,t.o,t.h,t.y,...t.t.flat(),t.x?t.x.join(" "):""
 function puan(t,q){
   if(!q)return 1;
   const a=norm(t.a),f=norm(t.f+" "+t.tr);
-  if(a===q)return 9;if(a.startsWith(q))return 7;if(a.includes(q))return 6;if(f.includes(q))return 4;
+  if(a===q)return 9;
+  if(a.startsWith(q))return 7;
+  if(a.includes(q))return 6;
+  if(f.includes(q))return 4;
   t._d=t._d||dizge(t);return t._d.includes(q)?2:0;
 }
 window.Atlas={h,s,norm,sema,anahtar,terim,puan,metin,durgun};

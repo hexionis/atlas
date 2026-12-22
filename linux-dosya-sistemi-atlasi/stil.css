@@ -22,9 +22,8 @@ code{font-family:"Spline Sans Mono",monospace;font-size:.9em}
 .gobek{fill:var(--z)}.gob-ad{font:800 20px Syne,sans-serif;fill:var(--k)}
 .kol{pointer-events:none}.kol path,.kol circle{fill:#f4f1ff;stroke:var(--k);stroke-width:3}.kol .vida{fill:var(--k)}.kol .kafa{fill:none;stroke:var(--a);stroke-width:5}
 #iz{position:absolute;left:clamp(16px,3vw,44px);bottom:22px;right:16px;display:flex;align-items:center;gap:16px;pointer-events:none}
-#iz p,#iz ul{display:none}#iz h2{font:700 17px/1.2 Syne,sans-serif;background:var(--z);padding:10px 16px;border-radius:22px}
+#iz p,#iz ul,#iz h2{display:none}
 #iz .sec{pointer-events:auto}#iz select{height:44px;border:2px solid var(--k);border-radius:22px;background:var(--k);color:#fff;padding:0 16px;font-size:15px;max-width:260px}
-#iz h2{display:none}
 
 #okuma{outline:0;padding:112px clamp(16px,4vw,72px) 72px 0;max-width:900px;min-height:100svh;display:flex;flex-direction:column}
 h1{font:800 clamp(38px,5vw,76px)/.98 Syne,sans-serif;letter-spacing:-.045em}
