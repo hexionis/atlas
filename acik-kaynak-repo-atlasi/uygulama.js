@@ -2,7 +2,7 @@
 const {h,norm,durgun}=Atlas,$=i=>document.getElementById(i);
 CATS.forEach(c=>{c.items=c.r.trim().split("\n").map(l=>l.trim()).filter(l=>l.includes("|")).map(l=>{const[n,d,g]=l.split("|"),[o,r]=n.split("/");return{n,o,r,d,g:g||"",c}})});
 const HEP=CATS.flatMap(c=>c.items);
-const karma=t=>[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,11);
+const karma=t=>[...t].reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,11);
 const renk=g=>LANG[g]||"#8a9a90";
 const acik=x=>{const v=[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)/255).map(c=>c<=.03928?c/12.92:((c+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]};
 const yazi=x=>(acik(x)+.05)/.0545>1.05/(acik(x)+.05)?"#06100b":"#fff";

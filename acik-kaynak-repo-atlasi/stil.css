@@ -1,6 +1,7 @@
 /* Kitaplık: koyu yeşil duvar, ince sarı raf, sırtı dil renginde kitaplar */
 :root{color-scheme:dark;--d:#0f3d2e;--dk:#0a2c21;--raf:#f2c230;--a:#eaf3ec;--soluk:#a9c7b6;--sp:"Sofia Sans XC",sans-serif;--k:clamp(16px,4vw,64px)}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+html{scroll-padding-top:90px}
 body{background:var(--d);color:var(--a);font:400 18px/1.5 "Zilla Slab",serif}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 .ust{padding:22px var(--k) 40px}

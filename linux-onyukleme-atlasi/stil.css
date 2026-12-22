@@ -2,7 +2,8 @@
 :root{color-scheme:dark;--vt:VT323,monospace;--jb:"JetBrains Mono",monospace;--kenar:clamp(16px,5vw,80px);
   --s-font:var(--jb);--s-yazi:#d7d7d7;--s-aktor:#d7d7d7;--s-aktor-t:#000;--s-cizgi:#666;--s-zemin:#000;--s-not:#1c1c1c;
   --s-istek:#d7d7d7;--s-yanit:#8fd18f;--s-olay:#ff6a4a;--s-jeton:#ff4b2b;--s-kalin:2}
-html{scroll-behavior:smooth;scroll-padding-top:48px;background:#000}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+html{scroll-padding-top:48px;background:#000}
 body{background:#000;color:#d7d7d7;font:400 16px/1.6 var(--jb)}
 :focus-visible{outline:2px solid #ff4b2b;outline-offset:3px}
 code{font-family:inherit}

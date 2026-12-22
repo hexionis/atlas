@@ -46,7 +46,7 @@
   </section>
   <div id="asamalar"></div>
 </main>
-<template id="t-loader"><div class="ek" id="onyukleyiciler"><h3>Önyükleyiciler yan yana</h3><p>Hangi önyükleyicinin nerede çalıştığına dair kısa bir rehber. Hepsi aynı işi yapar: çekirdeği ve initramfs'i belleğe koyup çekirdeği başlatmak.</p><div class="tablo" tabindex="0" role="region" aria-label="Önyükleyiciler yan yana tablosu"><table>
+<template id="t-loader"><div class="ek" id="onyukleyiciler"><h3>Önyükleyiciler yan yana</h3><p>Hangi önyükleyicinin nerede çalıştığına dair kısa bir rehber. Hepsi aynı işi yapar: çekirdeği ve initramfs'i belleğe koyup çekirdeği başlatmak.</p><section class="tablo" tabindex="0" aria-label="Önyükleyiciler yan yana tablosu"><table>
         <thead><tr><th>Önyükleyici</th><th>Ürün yazılımı</th><th>Okuyabildiği dosya sistemleri</th><th>Yapılandırma</th><th>Öne çıkan özellik</th></tr></thead>
         <tbody>
           <tr><td>GRUB 2</td><td>BIOS ve UEFI</td><td>FAT, ext4, btrfs, XFS ve daha fazlası; LUKS (sınırlı)</td><td><code>grub-mkconfig</code> ile üretilen grub.cfg</td><td>En esnek ve en yaygın; kendi kabuğu var</td></tr>
@@ -55,8 +55,8 @@
           <tr><td>rEFInd</td><td>Yalnızca UEFI</td><td>FAT; EFI sürücüleriyle ext4, btrfs</td><td><code>refind.conf</code></td><td>Çekirdekleri otomatik algılar, grafik menü</td></tr>
           <tr><td>U-Boot</td><td>Gömülü kartlar (Arm, RISC-V)</td><td>FAT, ext4; ağdan TFTP</td><td>Ortam değişkenleri, <code>extlinux.conf</code>, boot.scr</td><td>DRAM'i başlatabilir, UEFI arayüzü de sunar</td></tr>
         </tbody>
-      </table></div></div></template>
-<template id="t-systemd"><div class="ek" id="zaman"><h3>Açılış zaman çizelgesi</h3><p>systemd-analyze açılışı beş parçaya böler. Süreler donanıma göre çok değişir; aşağıdakiler hızlı bir NVMe diske sahip tipik bir masaüstü içindir.</p><div class="tablo" tabindex="0" role="region" aria-label="Açılış zaman çizelgesi tablosu"><table>
+      </table></section></div></template>
+<template id="t-systemd"><div class="ek" id="zaman"><h3>Açılış zaman çizelgesi</h3><p>systemd-analyze açılışı beş parçaya böler. Süreler donanıma göre çok değişir; aşağıdakiler hızlı bir NVMe diske sahip tipik bir masaüstü içindir.</p><section class="tablo" tabindex="0" aria-label="Açılış zaman çizelgesi tablosu"><table>
         <thead><tr><th>Aşama</th><th>Ne olur</th><th>Kim çalışır</th><th>Tipik süre</th><th>Kısaltmak için</th></tr></thead>
         <tbody>
           <tr><td>firmware</td><td>Güç, POST, bellek eğitimi, cihaz tarama</td><td>UEFI</td><td class="num">2–15 s</td><td>Hızlı önyükleme ayarı, gereksiz önyükleme cihazlarını kapatmak</td></tr>
@@ -65,7 +65,7 @@
           <tr><td>initrd</td><td>Kök diski bulma, LUKS kilidi</td><td>initramfs içindeki /init</td><td class="num">0,5–3 s + parola</td><td><code>autodetect</code> kancası, TPM ile kilit açma</td></tr>
           <tr><td>userspace</td><td>Servisler, hedefler, giriş ekranı</td><td>systemd</td><td class="num">2–10 s</td><td><code>systemd-analyze blame</code> ile yavaş servisleri bulmak</td></tr>
         </tbody>
-      </table></div><p>Kendi makinende bu dökümü görmek için <code>systemd-analyze</code>, servis bazında görmek için <code>systemd-analyze blame</code>, kritik yolu görmek için <code>systemd-analyze critical-chain</code> kullan.</p></div></template>
+      </table></section><p>Kendi makinende bu dökümü görmek için <code>systemd-analyze</code>, servis bazında görmek için <code>systemd-analyze blame</code>, kritik yolu görmek için <code>systemd-analyze critical-chain</code> kullan.</p></div></template>
 <footer>Kaynak olarak UEFI Specification 2.10, ACPI Specification 6.5, Linux çekirdek belgeleri (x86 önyükleme protokolü, kernel-parameters, initramfs), systemd kılavuz sayfaları (bootup(7), systemd.special(7), systemd-boot(7)), UAPI Group Boot Loader Specification ve UKI şartnamesi, ArchWiki önyükleme sayfaları, Raspberry Pi belgeleri, U-Boot ve Trusted Firmware-A belgeleri ile ST AN2606 temel alınmıştır. Süreler ve varsayılanlar dağıtıma ve sürüme göre değişir.</footer>
 <script src="../ortak/cekirdek.js"></script>
 <script src="veri.js"></script>

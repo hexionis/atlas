@@ -55,7 +55,9 @@ function git(id){
   const d=dilim[id];kH=kolAci(d.r);
   let h=ucAci(kH)-d.a;const T2=Math.PI*2;
   /* disk hep aynı yöne döner: en yakın ileri konum, en az çeyrek tur */
-  while(h<dR+.6)h+=T2;while(h>dR+.6+T2)h-=T2;dH=h;
+  while(h<dR+.6)h+=T2;
+  while(h>dR+.6+T2)h-=T2;
+  dH=h;
   if(durgun){dR=dH;kR=kH;yaz()}else if(!az){once=0;az=requestAnimationFrame(kare)}
 }
 

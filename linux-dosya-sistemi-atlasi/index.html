@@ -50,7 +50,7 @@
 <template id="t-karsilastirma">
   <h2>Dosya sistemleri yan yana</h2>
   <p>Hangi dosya sisteminin neyi sunduğuna dair kısa bir rehber. Sınırlar 4 KiB blok boyutu içindir; varsayılanlar sürüme göre değişebilir.</p>
-  <div class="tablo" tabindex="0" role="region" aria-label="Dosya sistemleri yan yana tablosu"><table>
+  <section class="tablo" tabindex="0" aria-label="Dosya sistemleri yan yana tablosu"><table>
         <thead><tr><th>Dosya sistemi</th><th>Tasarım</th><th>En büyük dosya</th><th>Veri sağlaması</th><th>Anlık görüntü</th><th>Sıkıştırma</th><th>Küçültme</th><th>Uygun olduğu iş</th></tr></thead>
         <tbody>
           <tr><td>ext4</td><td>Yerinde + günlük</td><td class="num">16 TiB</td><td>Hayır (yalnız üst veri)</td><td>Hayır</td><td>Hayır</td><td>Çevrimdışı</td><td>Genel amaç, sunucu, en kolay onarım</td></tr>
@@ -62,13 +62,13 @@
           <tr><td>exFAT</td><td>FAT zinciri</td><td class="num">16 EiB</td><td>Hayır</td><td>Hayır</td><td>Hayır</td><td>Hayır</td><td>USB bellek, SD kart, her işletim sistemiyle paylaşım</td></tr>
           <tr><td>FAT32</td><td>FAT zinciri</td><td class="num">4 GiB</td><td>Hayır</td><td>Hayır</td><td>Hayır</td><td>Hayır</td><td>EFI sistem bölümü, mikrodenetleyici, eski cihazlar</td></tr>
         </tbody>
-      </table></div>
+      </table></section>
   <p class="kaynak">Hangi dosya sistemini kullandığını <code>findmnt -no FSTYPE /</code>, çekirdeğin tanıdıklarını <code>cat /proc/filesystems</code> gösterir.</p>
 </template>
 <template id="t-secenekler">
   <h2>Bağlama seçenekleri</h2>
   <p>fstab'ın dördüncü sütununda ve mount -o ile en sık kullanılan seçenekler. Dosya sistemine özel olanlar ilgili satırda belirtilmiştir.</p>
-  <div class="tablo" tabindex="0" role="region" aria-label="Bağlama seçenekleri tablosu"><table>
+  <section class="tablo" tabindex="0" aria-label="Bağlama seçenekleri tablosu"><table>
         <thead><tr><th>Seçenek</th><th>Ne yapar</th><th>Ne zaman kullanılır</th></tr></thead>
         <tbody>
           <tr><td><code>defaults</code></td><td>rw, suid, dev, exec, auto, nouser, async</td><td>Özel bir ihtiyaç yoksa yer tutucu olarak</td></tr>
@@ -85,7 +85,7 @@
           <tr><td><code>uid=</code>, <code>gid=</code>, <code>umask=</code></td><td>İzni olmayan dosya sistemlerinde sahibi ve izinleri taklit eder</td><td>FAT32, exFAT, NTFS</td></tr>
           <tr><td><code>size=</code></td><td>Boyut sınırı (tmpfs)</td><td>/tmp ya da RAM diski</td></tr>
         </tbody>
-      </table></div>
+      </table></section>
   <p class="kaynak">Bir dosya sisteminin şu an hangi seçeneklerle bağlı olduğunu <code>findmnt -o TARGET,OPTIONS</code> gösterir. fstab'ı değiştirdikten sonra <code>sudo findmnt --verify</code> ve <code>sudo mount -a</code> ile yeniden başlatmadan dene.</p>
 </template>
 <script src="../ortak/cekirdek.js"></script>

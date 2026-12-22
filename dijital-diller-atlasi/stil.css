@@ -1,6 +1,6 @@
 /* Jeolojik kesit: gökyüzünden silisyuma. Derinlik arttıkça yazı daralır ve ağırlaşır. */
 :root{--ab:Anybody,sans-serif;--k:clamp(16px,6vw,104px);--m:"JetBrains Mono",monospace}
-html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{background:#ff4d12;color:#0c2231;font:400 18px/1.58 "Atkinson Next",sans-serif;overflow-x:clip}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
 code{font-family:var(--m);font-size:.84em}

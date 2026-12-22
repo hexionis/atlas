@@ -2,7 +2,8 @@
 :root{color-scheme:light;--k:#10131a;--soluk:#5a6270;--cizgi:#d5d9df;--ust:64px;--kenar:clamp(16px,4vw,64px);
   --s-font:"Overpass Mono",monospace;--s-yazi:#10131a;--s-aktor:#10131a;--s-aktor-t:#fff;--s-cizgi:#aeb5bf;--s-zemin:#fff;--s-not:#eef0f3;
   --s-istek:#10131a;--s-yanit:#5a6270;--s-olay:#c96200;--s-jeton:#e1251b;--s-kalin:2.6}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--ust) + 20px)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+html{scroll-padding-top:calc(var(--ust) + 20px)}
 body{background:#fff;color:var(--k);font:400 17px/1.55 Overpass,sans-serif}
 :focus-visible{outline:3px solid #0068b8;outline-offset:3px}
 code{font-family:"Overpass Mono",monospace;font-size:.92em}

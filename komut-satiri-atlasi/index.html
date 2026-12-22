@@ -40,7 +40,7 @@
     <nav id="dizin" aria-label="Dizin"></nav>
   </header>
   <main id="cikti"></main>
-  <section class="sayfa" id="kabuklar"><h2>Kabuklar yan yana</h2><p class="bol-i">Etkileşimli kabuğunu zevkine göre seçebilirsin; betiklerin ise başka makinelerde de çalışabilmesi için genellikle bash ya da POSIX sh ile yazılır.</p><div class="tablo" tabindex="0" role="region" aria-label="Kabuklar yan yana tablosu"><table>
+  <section class="sayfa" id="kabuklar"><h2>Kabuklar yan yana</h2><p class="bol-i">Etkileşimli kabuğunu zevkine göre seçebilirsin; betiklerin ise başka makinelerde de çalışabilmesi için genellikle bash ya da POSIX sh ile yazılır.</p><section class="tablo" tabindex="0" aria-label="Kabuklar yan yana tablosu"><table>
         <thead><tr><th>Kabuk</th><th>POSIX uyumu</th><th>Güçlü yanı</th><th>Zayıf yanı</th><th>Yapılandırma</th><th>Nerede varsayılan</th><th>Uygun olduğu iş</th></tr></thead>
         <tbody>
           <tr><td>bash</td><td>Evet, üstüne eklerle</td><td>Her yerde kurulu; betiklerin fiili standardı</td><td>Varsayılan etkileşimli deneyimi sade</td><td><code>~/.bashrc</code></td><td>Çoğu Linux dağıtımı, Arch</td><td>Betikler, sunucular</td></tr>
@@ -50,8 +50,8 @@
           <tr><td>busybox ash</td><td>Evet</td><td>Tek ikili dosyada yüzlerce araç</td><td>Sınırlı özellik seti</td><td>—</td><td>Alpine, initramfs, gömülü cihazlar</td><td>Konteynerler, gömülü sistemler</td></tr>
           <tr><td>nushell</td><td>Hayır</td><td>Çıktıyı metin değil tablo olarak işler</td><td>Klasik araçlarla dönüşüm gerekir; dil hâlâ değişiyor</td><td><code>~/.config/nushell/</code></td><td>—</td><td>Yapılandırılmış veriyi keşfetmek</td></tr>
         </tbody>
-      </table></div><p>Şu an hangi kabukta olduğunu <code>ps -p $$ -o comm=</code>, oturum açınca hangisinin başladığını <code>getent passwd $USER | cut -d: -f7</code> gösterir. Varsayılanı <code>chsh -s /usr/bin/fish</code> ile değiştirirsin.</p></section>
-  <section class="sayfa" id="modern"><h2>Klasik araçlar ve modern alternatifleri</h2><p class="bol-i">Son yıllarda çoğu Rust ile yazılmış, varsayılanları etkileşimli kullanıma göre seçilmiş yeni araçlar çıktı. Klasiklerin yerini almazlar ama günlük işi hızlandırırlar.</p><div class="tablo" tabindex="0" role="region" aria-label="Klasik araçlar ve modern alternatifleri tablosu"><table>
+      </table></section><p>Şu an hangi kabukta olduğunu <code>ps -p $$ -o comm=</code>, oturum açınca hangisinin başladığını <code>getent passwd $USER | cut -d: -f7</code> gösterir. Varsayılanı <code>chsh -s /usr/bin/fish</code> ile değiştirirsin.</p></section>
+  <section class="sayfa" id="modern"><h2>Klasik araçlar ve modern alternatifleri</h2><p class="bol-i">Son yıllarda çoğu Rust ile yazılmış, varsayılanları etkileşimli kullanıma göre seçilmiş yeni araçlar çıktı. Klasiklerin yerini almazlar ama günlük işi hızlandırırlar.</p><section class="tablo" tabindex="0" aria-label="Klasik araçlar ve modern alternatifleri tablosu"><table>
         <thead><tr><th>Klasik</th><th>Modern</th><th>Ne kazandırır</th><th>Arch paketi</th></tr></thead>
         <tbody>
           <tr><td>ls</td><td><code>eza</code></td><td>Renkler, git durumu, ağaç görünümü, simgeler</td><td><code>eza</code></td></tr>
@@ -67,8 +67,8 @@
           <tr><td>diff</td><td><code>delta</code></td><td>Sözdizimi renkli, yan yana ve sözcük düzeyinde fark</td><td><code>git-delta</code></td></tr>
           <tr><td>Ctrl-R</td><td><code>fzf</code> · <code>atuin</code></td><td>Bulanık geçmiş araması · geçmişi cihazlar arasında eşitleme</td><td><code>fzf</code> · <code>atuin</code></td></tr>
         </tbody>
-      </table></div><p>Modern araçlar her makinede kurulu değildir. Başka sistemlerde de çalışması gereken betiklerde klasikleri kullan. <code>alias ls=eza</code> gibi takma adlar betikleri etkilemez, çünkü betiklerde takma adlar açılmaz.</p></section>
-  <section class="sayfa" id="kisayollar"><h2>Klavye kısayolları</h2><p class="bol-i">Üç kabukta da çoğunlukla aynı olan, Emacs kökenli satır düzenleme kısayolları ve terminalin özel tuşları.</p><div class="tablo" tabindex="0" role="region" aria-label="Klavye kısayolları tablosu"><table>
+      </table></section><p>Modern araçlar her makinede kurulu değildir. Başka sistemlerde de çalışması gereken betiklerde klasikleri kullan. <code>alias ls=eza</code> gibi takma adlar betikleri etkilemez, çünkü betiklerde takma adlar açılmaz.</p></section>
+  <section class="sayfa" id="kisayollar"><h2>Klavye kısayolları</h2><p class="bol-i">Üç kabukta da çoğunlukla aynı olan, Emacs kökenli satır düzenleme kısayolları ve terminalin özel tuşları.</p><section class="tablo" tabindex="0" aria-label="Klavye kısayolları tablosu"><table>
         <thead><tr><th>Kısayol</th><th>Ne yapar</th><th>Not</th></tr></thead>
         <tbody>
           <tr><td>Ctrl-A · Ctrl-E</td><td>Satırın başına · sonuna git</td><td>Home ve End de çalışır</td></tr>
@@ -87,7 +87,7 @@
           <tr><td>Ctrl-D</td><td>Boş satırda oturumu kapat (EOF)</td><td>Satır doluysa imleçteki karakteri siler</td></tr>
           <tr><td>Ctrl-S · Ctrl-Q</td><td>Terminal çıktısını dondur · çöz</td><td>Terminal "donmuş" görünüyorsa önce Ctrl-Q'yu dene</td></tr>
         </tbody>
-      </table></div><p>bash'te bütün bağlamaları <code>bind -P</code>, fish'te <code>bind</code> listeler. Vi tarzı düzenleme isteyenler bash'te <code>set -o vi</code>, fish'te <code>fish_vi_key_bindings</code> kullanabilir.</p></section>
+      </table></section><p>bash'te bütün bağlamaları <code>bind -P</code>, fish'te <code>bind</code> listeler. Vi tarzı düzenleme isteyenler bash'te <code>set -o vi</code>, fish'te <code>fish_vi_key_bindings</code> kullanabilir.</p></section>
   <footer class="sayfa">Kaynak olarak GNU Bash Başvuru Kılavuzu, POSIX Shell Command Language (IEEE Std 1003.1), GNU coreutils, findutils, diffutils, grep, sed ve gawk kılavuzları, util-linux, procps-ng, iproute2, OpenSSH ve shadow-utils kılavuz sayfaları, fish ve zsh belgeleri, ripgrep, fd, jq, fzf, tmux, curl ve ShellCheck belgeleri ile ArchWiki'nin ilgili sayfaları temel alınmıştır. Sürümler ve varsayılan değerler dağıtıma göre değişebilir; örnek çıktılar temsilîdir.</footer>
 </div>
 <div class="istem">

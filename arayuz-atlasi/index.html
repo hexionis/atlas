@@ -36,7 +36,7 @@
     <h1>Yazılımlar birbiriyle nasıl konuşur?</h1>
     <p>Her kısaltma bir durak. Bir durağa dokun: tam adını, ne işe yaradığını ve kimin kime hangi sırayla ne gönderdiğini gör.</p>
   </section>
-  <div class="harita-kap" tabindex="0" role="region" aria-label="Arayüz ağı haritası, yana kaydırılabilir"><div id="harita"></div></div>
+  <section class="harita-kap" tabindex="0" aria-label="Arayüz ağı haritası, yana kaydırılabilir"><div id="harita"></div></section>
   <section class="yolculuk">
     <h2>Tek bir çağrının yolculuğu</h2>
     <div class="yol-ic">
@@ -54,7 +54,7 @@
   <section class="tarife" id="karsilastirma">
     <h2>Tarife: API iletişim stilleri</h2>
     <p>Hangisini ne zaman seçeceğine dair kaba bir rehber. Gerçek sistemler çoğu zaman birkaçını birlikte kullanır.</p>
-    <div class="tablo" tabindex="0" role="region" aria-label="Tarife: API iletişim stilleri tablosu"><table>
+    <section class="tablo" tabindex="0" aria-label="Tarife: API iletişim stilleri tablosu"><table>
         <thead><tr><th>Stil</th><th>Kim başlatır</th><th>Bağlantı</th><th>Veri biçimi</th><th>Tipik kullanım</th></tr></thead>
         <tbody>
           <tr><td>REST</td><td>İstemci</td><td>İstek başına (HTTP)</td><td>Genelde JSON</td><td>Halka açık web API'leri, CRUD</td></tr>
@@ -67,7 +67,7 @@
           <tr><td>SSE</td><td>Sunucu (abonelikten sonra)</td><td>Kalıcı, tek yönlü</td><td>text/event-stream</td><td>LLM token akışı, bildirimler</td></tr>
           <tr><td>MQTT</td><td>Yayıncılar ve aboneler (broker üzerinden)</td><td>Kalıcı TCP</td><td>Serbest bayt yükü</td><td>IoT sensörleri, ev otomasyonu</td></tr>
         </tbody>
-      </table></div>
+      </table></section>
   </section>
 </main>
 <footer>Kaynak olarak ilgili RFC'ler (HTTP 9110/9113/9114, TLS 8446, OAuth 6749, PKCE 7636, JWT 7519, WebSocket 6455), modelcontextprotocol.io, a2a-protocol.org, Microsoft LSP/DAP şartnameleri, OpenAPI ve GraphQL şartnameleri temel alınmıştır. Yapay zekâ ajan protokolleri (MCP, A2A, AG-UI, ACP, AP2, UCP) 2024–2026 arasında çıktı ve hızla değişiyor; üretimde kullanmadan önce güncel sürüme bak.</footer>

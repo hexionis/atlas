@@ -1,5 +1,5 @@
 (()=>{
-const {h,s,norm,sema,terim,puan,durgun}=Atlas,$=i=>document.getElementById(i);
+const {h,norm,sema,terim,puan,durgun}=Atlas,$=i=>document.getElementById(i);
 /* aşama → [benzetilen süre başlangıcı, süre, kontrol kimde] (tablodaki tipik değerler) */
 const Z={guc:[0,.4,"güç kaynağı"],firmware:[.4,4.2,"UEFI"],disk:[4.6,.2,"UEFI"],loader:[4.8,1.1,"systemd-boot"],kernel:[5.9,1.2,"Linux"],initramfs:[7.1,1.6,"/init"],systemd:[8.7,3.1,"PID 1"],oturum:[11.8,1.4,"KWin"],gomulu:null,sorun:null};
 const TOP=13.2;

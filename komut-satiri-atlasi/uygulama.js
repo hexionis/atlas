@@ -36,7 +36,7 @@ const KOM={
 KOM["?"]=KOM.help;KOM.less=KOM.man;KOM.rg=KOM.grep;KOM.tldr=KOM.man;
 function calis(v){
   v=v.trim();if(!v)return;gecmis.push(v);gi=gecmis.length;
-  const [,ad,arg]=v.match(/^(\S+)\s*(.*)$/),f=Object.hasOwn(KOM,ad)&&KOM[ad];let cik;
+  const [ad]=v.split(/\s/,1),arg=v.slice(ad.length).trimStart(),f=Object.hasOwn(KOM,ad)&&KOM[ad];let cik;
   if(f)cik=f(arg);
   else{const r=bul(norm(v));cik=r.length&&r[0][0]>=6?(git(r[0][1].id),null):[satir(`${ad}: komut bulunamadı. `,h("b","help")," yaz.")]}
   if(cik){fis.replaceChildren(satir(h("b","atlas $ "+v)),...cik);fis.hidden=false}else kapat();
