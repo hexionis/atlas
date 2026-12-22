@@ -1,36 +1,36 @@
-/* Jeolojik kesit: gökyüzünden silisyuma. Derinlik arttıkça yazı daralır ve ağırlaşır. */
-:root{--ab:Anybody,sans-serif;--k:clamp(16px,6vw,104px);--m:"JetBrains Mono",monospace}
+/* Jeolojik kesit: gece göğünden silisyuma; tek ışık en dipteki magmadan gelir. Derinlik arttıkça yazı daralır ve ağırlaşır. */
+:root{color-scheme:dark;--ab:Anybody,sans-serif;--k:clamp(16px,6vw,104px);--m:"JetBrains Mono",monospace}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{background:#ff4d12;color:#0c2231;font:400 18px/1.58 "Atkinson Next",sans-serif;overflow-x:clip}
+body{background:#0a0808;color:#e4edf5;font:400 18px/1.58 "Atkinson Next",sans-serif;overflow-x:clip}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
 code{font-family:var(--m);font-size:.84em}
-.gok{background:linear-gradient(#6fc1ec,#d5effb 90%);padding:22px var(--k) 90px}
+.gok{background:radial-gradient(circle at 4% 60%,#fff9 0 1px,#0000 1.6px),radial-gradient(circle at 9% 18%,#fffc 0 1.2px,#0000 1.7999999999999998px),radial-gradient(circle at 17% 82%,#fff7 0 1px,#0000 1.6px),radial-gradient(circle at 23% 9%,#fff8 0 1px,#0000 1.6px),radial-gradient(circle at 31% 30%,#fff6 0 1px,#0000 1.6px),radial-gradient(circle at 38% 72%,#fff9 0 1px,#0000 1.6px),radial-gradient(circle at 44% 12%,#fffd 0 1.4px,#0000 2.0px),radial-gradient(circle at 52% 48%,#fff8 0 1px,#0000 1.6px),radial-gradient(circle at 57% 86%,#fff6 0 1px,#0000 1.6px),radial-gradient(circle at 61% 7%,#fffa 0 1px,#0000 1.6px),radial-gradient(circle at 68% 33%,#fff7 0 1px,#0000 1.6px),radial-gradient(circle at 74% 78%,#fff8 0 1px,#0000 1.6px),radial-gradient(circle at 83% 14%,#fffc 0 1.3px,#0000 1.9px),radial-gradient(circle at 90% 52%,#fff9 0 1px,#0000 1.6px),radial-gradient(circle at 96% 26%,#fffb 0 1.1px,#0000 1.7000000000000002px),radial-gradient(circle at 94% 84%,#fff6 0 1px,#0000 1.6px),linear-gradient(#04070d,#14233a 90%);padding:22px var(--k) 90px}
 .eve{font:700 24px/1 var(--ab);font-stretch:150%;text-decoration:none;display:inline-block;padding:9px 0}
 .gok-ic{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:48px clamp(32px,6vw,100px);align-items:center;padding-top:clamp(24px,4vw,56px)}
 h1{font:500 clamp(46px,7.9vw,128px)/.9 var(--ab);font-stretch:140%;letter-spacing:-.05em}
 .iri{font-size:22px;line-height:1.42;max-width:46ch;margin:34px 0 28px}
 .gok form{position:relative;max-width:520px}
-.gok input{width:100%;height:58px;border:0;background:#fff;color:#0c2231;padding:0 20px;font-size:19px;border-radius:0}
+.gok input{width:100%;height:58px;border:0;background:#0a1422;color:#e4edf5;outline:1.5px solid #6d86a3;padding:0 20px;font-size:19px;border-radius:0}
 #sayi{display:block;margin-top:10px}
-#sonuc{position:absolute;z-index:5;top:58px;left:0;right:0;background:#fff}
-#sonuc a{display:grid;grid-template-columns:56px 1fr;text-decoration:none;min-height:56px}#sonuc a b{background:var(--z);color:var(--y);display:grid;place-items:center;font:800 20px/1 var(--ab)}#sonuc a span{padding:7px 16px;line-height:1.3}#sonuc small{display:block;font-size:15px;color:#44606f}#sonuc a:is(:hover,:focus){background:#d5effb}
+#sonuc{position:absolute;z-index:5;top:58px;left:0;right:0;background:#0a1422;box-shadow:0 18px 50px #000c}
+#sonuc a{display:grid;grid-template-columns:56px 1fr;text-decoration:none;min-height:56px}#sonuc a b{background:var(--z);color:var(--y);display:grid;place-items:center;font:800 20px/1 var(--ab)}#sonuc a span{padding:7px 16px;line-height:1.3}#sonuc small{display:block;font-size:15px;color:#a8bccf}#sonuc a:is(:hover,:focus){background:#22385a}
 .karot{display:flex;flex-direction:column;height:clamp(440px,70svh,680px);max-width:360px;margin-inline:auto;border-radius:50%/34px;overflow:hidden;position:relative}
 .karot::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0006,#0000 26%,#fff3 40%,#0000 58%,#0007)}
 .karot a{flex:1 1 0;display:flex;align-items:center;gap:14px;padding:0 44px;background:var(--doku) var(--z);color:var(--y);text-decoration:none;font:var(--w) 21px/1 var(--ab);font-stretch:var(--g);border-bottom:3px solid #0003;border-radius:0 0 50% 50%/0 0 16px 16px;margin-bottom:-6px;padding-bottom:4px}
 .karot a:nth-child(1){z-index:7}.karot a:nth-child(2){z-index:6}.karot a:nth-child(3){z-index:5}.karot a:nth-child(4){z-index:4}.karot a:nth-child(5){z-index:3}.karot a:nth-child(6){z-index:2}.karot a{position:relative;transition:padding .25s}
 .karot a span{background:var(--z);padding:4px 6px}.karot b{background:var(--z);padding:4px 2px}.karot a:hover{padding-left:60px}
 
-#sonda{position:fixed;left:14px;top:50%;translate:0 -50%;height:min(560px,76svh);width:40px;z-index:9;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .3s;box-shadow:0 0 0 3px #fff}
+#sonda{position:fixed;left:14px;top:50%;translate:0 -50%;height:min(560px,76svh);width:40px;z-index:9;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .3s;box-shadow:0 0 0 2px #e4edf5}
 #sonda.gor{opacity:1;pointer-events:auto}
 #sonda a{flex:1;display:grid;place-items:center;background:var(--z);color:var(--y);text-decoration:none;font:700 14px/1 var(--ab)}#sonda a[aria-current]{font-size:19px;font-weight:900}
 #sonda i{position:absolute;top:0;left:100%;margin:-8px 0 0 4px;border:8px solid #0000;border-right:14px solid #fff;filter:drop-shadow(0 0 1px #000);pointer-events:none}
 
-.yol{background:#d5effb;padding:40px var(--k) 130px}
+.yol{background:#14233a;padding:40px var(--k) 130px}
 .yol h2,.kaya h2{font:400 clamp(34px,5vw,78px)/.95 var(--ab);font-stretch:140%;letter-spacing:-.045em;margin-bottom:24px}
 .yol>p,.kaya>p{max-width:70ch;font-size:20px}
 .hat-kap{overflow-x:auto;margin:48px 0}#hat{min-width:980px}#hat svg{width:100%;height:auto}#hat p{margin-top:12px;font-size:16px;max-width:90ch}
-#hat text{font:400 15px "Atkinson Next",sans-serif;fill:#0c2231}#hat .b{font-weight:700;font-size:18px}
-.ana,.yan{fill:none;stroke:#0c2231;stroke-width:5}.yan{stroke-width:3;stroke-dasharray:3 8;stroke-linecap:round}.dgm{fill:#d5effb;stroke:#0c2231;stroke-width:5}.damla{fill:#ff4d12}
+#hat text{font:400 15px "Atkinson Next",sans-serif;fill:#e4edf5}#hat .b{font-weight:700;font-size:18px}
+.ana,.yan{fill:none;stroke:#e4edf5;stroke-width:5}.yan{stroke-width:3;stroke-dasharray:3 8;stroke-linecap:round}.dgm{fill:#14233a;stroke:#e4edf5;stroke-width:5}.damla{fill:#ff4d12}
 .dortlu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}.dortlu.uc{grid-template-columns:repeat(3,minmax(0,1fr))}
 .dortlu li{border-top:4px solid;padding-top:14px}.dortlu h3{font:700 21px/1.15 var(--ab);margin-bottom:8px}.dortlu code{display:block;margin-top:12px}
 
@@ -52,9 +52,11 @@ h1{font:500 clamp(46px,7.9vw,128px)/.9 var(--ab);font-stretch:140%;letter-spacin
 .turler div{display:grid;grid-template-columns:minmax(120px,.42fr) 1fr;gap:4px 24px;padding:13px 0}.turler div+div{border-top:1px solid color-mix(in srgb,var(--y) 45%,#0000)}.turler div:first-child{padding-top:0}
 .turler dt{font:800 18px/1.3 var(--ab);font-stretch:max(75%,min(100%,var(--g)))}.turler span{display:block;font:500 14.500px/1.5 var(--m);margin-top:3px}
 .aile figure{grid-column:1/-1;min-width:0}.aile figcaption{font-weight:700;margin-bottom:8px}
-.ornek{background:var(--y);color:var(--z);padding:22px 24px;font:500 15px/1.62 var(--m)}
-.L3 .ornek,.L2 .ornek,.L1 .ornek{background:#0000004d;color:var(--y)}.L1 .ornek{background:#000}
-.L0{background:radial-gradient(130% 70% at 50% 100%,#ffb41f,#ff4d12 60%)}
+.ornek{background:#0000004d;color:var(--y);padding:22px 24px;font:500 15px/1.62 var(--m)}
+.L1 .ornek{background:#000}
+/* magma: katmanın dibinden vuran ışık; karotta ve sondada kor hâlinde */
+.L0{background:radial-gradient(75% 190px at 50% 100%,#ffb41f,#ff4d12 45%,#ff4d1200),var(--z)}.L0 :is(h2,h3){color:#ff7a2e}
+.karot a:last-child,#sonda a:last-of-type{--z:#ff4d12!important;--y:#1d0500!important}
 .kaya{position:relative;background:#0a0808;color:#ffe9d6;padding:110px var(--k)}
 .kaya h2{font-stretch:54%;font-weight:760;font-size:clamp(52px,9vw,150px);letter-spacing:.012em;color:#ff7a2e}
 .ic-ice{margin:52px 0;font-size:17px}.ic-ice div{border:3px solid #ff7a2e;border-radius:44px;padding:26px clamp(10px,3.4vw,44px) clamp(10px,3vw,34px)}.ic-ice div>p{margin-bottom:22px}.ic-ice>div>div>div>div{background:#ff7a2e;color:#0a0808;padding-bottom:26px}.ic-ice>div>div>div>div p{margin-bottom:10px}

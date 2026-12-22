@@ -1,6 +1,6 @@
 # Atlas
 
-Bilgisayarın bilgisini haritalayan yedi atlas. Ana sayfa bir deniz haritasıdır: her atlas bir ada, her kavram bir yerleşim. Derleme adımı ve çalışma zamanı bağımlılığı yoktur.
+Bilgisayarın bilgisini haritalayan yedi atlas. Ana sayfa bir gece deniz haritasıdır: her atlas bir ada, her kavram ışığı yanan bir yerleşim. Bütün sayfalar koyu temalıdır. Derleme adımı ve çalışma zamanı bağımlılığı yoktur.
 
 Yayın adresi: **https://atlas.romlab.dev/**
 

@@ -1,6 +1,6 @@
 (()=>{
 const {h,s,norm,sema,terim,puan,durgun}=Atlas;
-const RENK={temel:["#10131a","#fff"],ag:["#0068b8","#fff"],stil:["#e1251b","#fff"],veri:["#ffcf00","#10131a"],auth:["#00854a","#fff"],ai:["#b5127f","#fff"],sistem:["#f07d1a","#10131a"],arac:["#4db8e0","#10131a"]};
+const RENK={temel:["#f2f4f7","#10131a"],ag:["#3d95ee","#06101c"],stil:["#ff5145","#1c0402"],veri:["#ffcf00","#10131a"],auth:["#22b573","#04140b"],ai:["#ee55b0","#1a0511"],sistem:["#f07d1a","#10131a"],arac:["#4db8e0","#10131a"]};
 /* Hat güzergâhları: elle çizildi. d = yol, ilk/adim/y = durakların dizilişi */
 const YOL={
   ai:{d:"M260 150H1530",x:372,dx:113,y:150},
@@ -29,7 +29,7 @@ CATS.forEach(c=>{
     const a=s("a",{href:"#"+t.id,class:"h-dur","data-c":c.id,"aria-label":`${t.a}, ${t.tr}`},duraklar);
     s("rect",{x:x-(Y.dik?10:22),y:y-(Y.dik?20:26),width:Y.dik?150:44,height:44,fill:"transparent"},a);
     const aktarma=c.id==="temel"||(c.id==="stil"&&[340,1012,916].includes(x));
-    s("circle",{cx:x,cy:y,r:aktarma?12:7.5,class:aktarma?"h-akt":"h-nok",stroke:aktarma?"#10131a":RENK[c.id][0]},a);
+    s("circle",{cx:x,cy:y,r:aktarma?12:7.5,class:aktarma?"h-akt":"h-nok",stroke:aktarma?"#f2f4f7":RENK[c.id][0]},a);
     if(c.id==="temel")s("text",{x:x-24,y:y+7,"text-anchor":"end",class:"h-ad buyuk"},a,t.a);
     else if(Y.dik)s("text",{x:x+20,y:y+5,class:"h-ad"},a,t.a);
     else if(t.id==="webhook")s("text",{x:x+8,y:y+28,class:"h-ad"},a,t.a);
