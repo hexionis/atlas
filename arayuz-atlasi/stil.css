@@ -1,0 +1,86 @@
+/* Metro ağı: emaye beyaz tabela, siyah levha, resmî hat renkleri */
+:root{color-scheme:light;--k:#10131a;--soluk:#5a6270;--cizgi:#d5d9df;--ust:64px;--kenar:clamp(16px,4vw,64px);
+  --s-font:"Overpass Mono",monospace;--s-yazi:#10131a;--s-aktor:#10131a;--s-aktor-t:#fff;--s-cizgi:#aeb5bf;--s-zemin:#fff;--s-not:#eef0f3;
+  --s-istek:#10131a;--s-yanit:#5a6270;--s-olay:#c96200;--s-jeton:#e1251b;--s-kalin:2.6}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--ust) + 20px)}
+body{background:#fff;color:var(--k);font:400 17px/1.55 Overpass,sans-serif}
+:focus-visible{outline:3px solid #0068b8;outline-offset:3px}
+code{font-family:"Overpass Mono",monospace;font-size:.92em}
+.hat{flex:none;display:inline-grid;place-items:center;width:38px;height:26px;background:var(--r);color:var(--y);font-weight:800;font-size:15px;line-height:1;padding-top:3px}
+.hat.dev{width:104px;height:104px;font-size:46px;font-weight:900;padding-top:8px;letter-spacing:-.03em}
+
+.ust{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;height:var(--ust);padding:0 var(--kenar);background:var(--k);color:#fff}
+.eve{font-weight:900;font-size:22px;text-decoration:none;padding:8px 0}
+.durak{flex:1;min-width:0;display:flex;align-items:center;gap:12px;white-space:nowrap;overflow:hidden}
+.durak b{font-size:20px}.durak span:last-child{color:#ffcf00;font-family:"Overpass Mono",monospace;font-size:14px}
+.ara{position:relative;flex:0 1 320px;margin-left:auto}
+.ara input{width:100%;height:42px;border:0;border-radius:0;background:#fff;color:var(--k);padding:2px 14px 0;font-size:16px}
+#sonuc{position:absolute;right:0;top:calc(100% + 11px);width:min(420px,92vw);background:#fff;color:var(--k);box-shadow:0 12px 40px #10131a40}
+#sonuc a{display:grid;grid-template-columns:38px auto 1fr;gap:12px;align-items:center;padding:10px 14px;text-decoration:none;border-bottom:1px solid var(--cizgi)}
+#sonuc a span:last-child{color:var(--soluk);font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sonuc a:hover,#sonuc a:focus{background:#ffcf00;outline:0}#sonuc a:is(:hover,:focus) span:last-child{color:var(--k)}
+.yok{padding:16px}
+
+.giris{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:24px 64px;align-items:end;padding:clamp(36px,6vw,80px) var(--kenar) 12px}
+h1{font-size:clamp(40px,6vw,96px);font-weight:900;line-height:.94;letter-spacing:-.045em}
+.giris p{font-size:19px;max-width:42ch;padding-bottom:.5em}
+.harita-kap{overflow-x:auto;padding:0 calc(var(--kenar) - 16px)}
+#harita{position:relative;min-width:1080px;max-width:1720px;margin:auto}
+#harita>svg{width:100%;height:auto}
+.h-yol{fill:none;stroke-width:13;stroke-linejoin:round;stroke-linecap:butt}
+.h-nok{fill:#fff;stroke-width:5}.h-akt{fill:#fff;stroke-width:5}
+.h-ad{font:600 16px Overpass,sans-serif;fill:var(--k)}.h-ad.buyuk{font-size:26px;font-weight:900}
+.h-uc text{font:800 17px Overpass,sans-serif}
+.h-dur{outline:0}.h-dur:is(:hover,:focus-visible) circle{fill:var(--k);stroke:var(--k)}
+.h-dur:is(:hover,:focus-visible) .h-ad{text-decoration:underline;text-decoration-thickness:3px}
+.h-tren{fill:#fff;stroke:var(--k);stroke-width:2.5;pointer-events:none}
+#harita>svg [data-c]{transition:opacity .2s}.secili [data-c]:not(.parla),.secili .h-tren{opacity:.13}
+.anahtar{display:flex;flex-wrap:wrap;gap:2px 28px;font-size:16px;padding:12px 16px}
+.anahtar a{display:flex;align-items:center;gap:10px;text-decoration:none;padding:4px 0}.anahtar a:hover{text-decoration:underline}
+.anahtar .hat{width:32px;height:22px;font-size:13px}
+
+.yolculuk{background:#eef0f3;padding:clamp(40px,6vw,88px) var(--kenar);margin-top:40px;--s-zemin:#eef0f3;--s-not:#fff}
+.yolculuk h2,.tarife h2{font-size:clamp(28px,3.6vw,52px);font-weight:900;letter-spacing:-.03em;line-height:1;margin-bottom:32px}
+.yol-ic{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 72px}
+.yol-not{display:grid;gap:14px;align-content:start;max-width:58ch}
+
+/* hat: soldan inen kalın şerit, her terim bir durak levhası */
+.hatlik{position:relative;padding:0 var(--kenar) 60px calc(var(--kenar) + 88px)}
+.hatlik::before{content:"";position:absolute;left:calc(var(--kenar) + 20px);top:0;bottom:0;width:24px;background:var(--r)}
+.hat-bas{position:relative;display:flex;gap:32px;align-items:center;margin-left:-88px;padding:88px 0 40px}
+.hat-bas .hat{margin-left:-20px}
+.hat-bas h2{font-size:clamp(32px,5.4vw,84px);font-weight:900;letter-spacing:-.045em;line-height:.95}
+.hat-bas p{font-size:19px;max-width:62ch;margin-top:12px;color:var(--soluk)}
+.terim{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:20px 56px;padding:36px 0 52px;max-width:1500px}
+.terim::before{content:"";position:absolute;left:-75px;top:43px;width:38px;height:38px;border-radius:50%;background:#fff;border:7px solid var(--k)}
+.t-bas{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.t-kod{background:var(--k);color:#fff;font-size:clamp(26px,3vw,40px);font-weight:800;line-height:1;padding:.32em .5em .2em;letter-spacing:-.02em;border-bottom:7px solid var(--r)}
+.t-ad{font-size:21px;font-weight:700}.t-tr{font-size:19px;color:var(--soluk)}
+.t-tur{font:14px "Overpass Mono",monospace;margin-left:auto}
+.t-oz{grid-column:1;font-size:21px;line-height:1.4;font-weight:600;text-wrap:pretty}
+.t-nasil{grid-column:1}.t-nasil h4{display:none}
+.t-tek{grid-column:1;display:grid;gap:0;border-top:3px solid var(--k)}
+.t-tek div{display:grid;grid-template-columns:minmax(96px,.32fr) 1fr;gap:16px;padding:8px 0 6px;border-bottom:1px solid var(--cizgi);font-size:16px}
+.t-tek dt{font-weight:700}
+.t-sema{grid-column:2;grid-row:2/span 3;align-self:start}
+.t-sema figcaption{font-size:15px;color:var(--soluk);margin-top:8px;max-width:60ch}
+.sema-kol button:hover{background:var(--k);color:#fff}
+.t-ornek{grid-column:1/-1;min-width:0}.t-ornek figcaption{font-weight:700;margin-bottom:6px;font-size:16px}
+.ornek{background:var(--k);color:#eef0f3;padding:18px 20px;font:14px/1.6 "Overpass Mono",monospace}
+
+.tarife{background:#ffcf00;padding:clamp(40px,6vw,88px) var(--kenar)}.tarife h2{margin-bottom:10px}.tarife p{max-width:64ch;margin-bottom:28px}
+.tablo th{font-size:15px;border-bottom:4px solid var(--k);padding:8px 16px 6px 0}.tablo td{border-bottom:1px solid #10131a55;padding:11px 16px 8px 0;font-size:16px;min-width:120px}
+.tablo td:first-child{font-weight:800;font-size:19px}
+footer{background:var(--k);color:#c6ccd5;padding:40px var(--kenar);font-size:15px}footer{line-height:1.6}
+
+@media (max-width:900px){
+  :root{--ust:58px}
+  .giris,.yol-ic{grid-template-columns:minmax(0,1fr)}
+  .terim{grid-template-columns:minmax(0,1fr)}.t-sema{grid-column:1;grid-row:auto}
+  .hatlik{padding-left:calc(var(--kenar) + 38px)}
+  .hatlik::before{left:var(--kenar);width:14px}.hat-bas{margin-left:-38px;gap:18px;padding:64px 0 24px;align-items:flex-start}.hat-bas .hat{margin-left:-6px;width:62px;height:62px;font-size:26px;padding-top:4px}
+  .terim::before{left:-45px;width:28px;height:28px;border-width:5px;top:44px}
+  .t-tur{margin-left:0}
+  .durak span:last-child{display:none}.ara{flex:0 1 190px}
+}
+@media (max-width:520px){.durak b{font-size:16px;overflow:hidden;text-overflow:ellipsis}.ust{gap:12px}.t-tek div{grid-template-columns:1fr;gap:0}}
