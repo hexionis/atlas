@@ -4,7 +4,7 @@ const {h,norm,durgun}=Atlas,M=HARITA,$=i=>document.getElementById(i);
 const tv=$("harita"),c=tv.getContext("2d"),MUR="#e3f0f5",MG="#ff6abf",GECE="#071019",DENIZ=[GECE,"#0a1824","#0e2332","#153447"];
 const dz=M.deniz.map(d=>new Path2D(d)),YER=[];
 /* gece: kara, ada renginin koyusu; yerleşimler ve kıyı ada renginde ışır */
-const koyu=x=>"#"+[1,3,5].map((i,j)=>Math.round(parseInt(x.slice(i,i+2),16)*.2+[7,12,18][j]).toString(16).padStart(2,"0")).join("");
+const koyu=x=>"#"+[1,3,5].map((i,j)=>Math.round(Number.parseInt(x.slice(i,i+2),16)*.2+[7,12,18][j]).toString(16).padStart(2,"0")).join("");
 M.adalar.forEach(a=>{a.zemin=koyu(a.renk);a.pk=new Path2D(a.kara);a.pe=a.egri.map(d=>new Path2D(d));a.ps=new Path2D(a.sinir);
   let s=0;a.k.forEach(k=>k.t.forEach(([id,ad,x,y])=>{YER.push({a,k,id,ad,x,y,o:s++%7,n:norm(ad)})}))});
 YER.sort((p,q)=>p.o-q.o);

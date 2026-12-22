@@ -4,7 +4,23 @@
 body{background:#0a0808;color:#e4edf5;font:400 18px/1.58 "Atkinson Next",sans-serif;overflow-x:clip}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
 code{font-family:var(--m);font-size:.84em}
-.gok{background:radial-gradient(circle at 4% 60%,#fff9 0 1px,#0000 1.6px),radial-gradient(circle at 9% 18%,#fffc 0 1.2px,#0000 1.7999999999999998px),radial-gradient(circle at 17% 82%,#fff7 0 1px,#0000 1.6px),radial-gradient(circle at 23% 9%,#fff8 0 1px,#0000 1.6px),radial-gradient(circle at 31% 30%,#fff6 0 1px,#0000 1.6px),radial-gradient(circle at 38% 72%,#fff9 0 1px,#0000 1.6px),radial-gradient(circle at 44% 12%,#fffd 0 1.4px,#0000 2.0px),radial-gradient(circle at 52% 48%,#fff8 0 1px,#0000 1.6px),radial-gradient(circle at 57% 86%,#fff6 0 1px,#0000 1.6px),radial-gradient(circle at 61% 7%,#fffa 0 1px,#0000 1.6px),radial-gradient(circle at 68% 33%,#fff7 0 1px,#0000 1.6px),radial-gradient(circle at 74% 78%,#fff8 0 1px,#0000 1.6px),radial-gradient(circle at 83% 14%,#fffc 0 1.3px,#0000 1.9px),radial-gradient(circle at 90% 52%,#fff9 0 1px,#0000 1.6px),radial-gradient(circle at 96% 26%,#fffb 0 1.1px,#0000 1.7000000000000002px),radial-gradient(circle at 94% 84%,#fff6 0 1px,#0000 1.6px),linear-gradient(#04070d,#14233a 90%);padding:22px var(--k) 90px}
+.gok{background-color:#04070d;background-image:radial-gradient(circle closest-side,#fff9 45%,#0000),
+  radial-gradient(circle closest-side,#fffc 45%,#0000),
+  radial-gradient(circle closest-side,#fff7 45%,#0000),
+  radial-gradient(circle closest-side,#fff8 45%,#0000),
+  radial-gradient(circle closest-side,#fff6 45%,#0000),
+  radial-gradient(circle closest-side,#fff9 45%,#0000),
+  radial-gradient(circle closest-side,#fffd 45%,#0000),
+  radial-gradient(circle closest-side,#fff8 45%,#0000),
+  radial-gradient(circle closest-side,#fff6 45%,#0000),
+  radial-gradient(circle closest-side,#fffa 45%,#0000),
+  radial-gradient(circle closest-side,#fff7 45%,#0000),
+  radial-gradient(circle closest-side,#fff8 45%,#0000),
+  radial-gradient(circle closest-side,#fffc 45%,#0000),
+  radial-gradient(circle closest-side,#fff9 45%,#0000),
+  radial-gradient(circle closest-side,#fffb 45%,#0000),
+  radial-gradient(circle closest-side,#fff6 45%,#0000),
+  linear-gradient(#04070d,#14233a 90%);background-position:4% 60%,9% 18%,17% 82%,23% 9%,31% 30%,38% 72%,44% 12%,52% 48%,57% 86%,61% 7%,68% 33%,74% 78%,83% 14%,90% 52%,96% 26%,94% 84%,0 0;background-size:3.2px 3.2px,3.6px 3.6px,3.2px 3.2px,3.2px 3.2px,3.2px 3.2px,3.2px 3.2px,4.0px 4.0px,3.2px 3.2px,3.2px 3.2px,3.2px 3.2px,3.2px 3.2px,3.2px 3.2px,3.8px 3.8px,3.2px 3.2px,3.4px 3.4px,3.2px 3.2px,100% 100%;background-repeat:no-repeat;padding:22px var(--k) 90px}
 .eve{font:700 24px/1 var(--ab);font-stretch:150%;text-decoration:none;display:inline-block;padding:9px 0}
 .gok-ic{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:48px clamp(32px,6vw,100px);align-items:center;padding-top:clamp(24px,4vw,56px)}
 h1{font:500 clamp(46px,7.9vw,128px)/.9 var(--ab);font-stretch:140%;letter-spacing:-.05em}
@@ -55,7 +71,7 @@ h1{font:500 clamp(46px,7.9vw,128px)/.9 var(--ab);font-stretch:140%;letter-spacin
 .ornek{background:#0000004d;color:var(--y);padding:22px 24px;font:500 15px/1.62 var(--m)}
 .L1 .ornek{background:#000}
 /* magma: katmanın dibinden vuran ışık; karotta ve sondada kor hâlinde */
-.L0{background:radial-gradient(75% 190px at 50% 100%,#ffb41f,#ff4d12 45%,#ff4d1200),var(--z)}.L0 :is(h2,h3){color:#ff7a2e}
+.L0{background:radial-gradient(75% 190px at 50% 100%,#ffb41f,#ff4d12 45%,#ff4d1200),var(--z)}
 .karot a:last-child,#sonda a:last-of-type{--z:#ff4d12!important;--y:#1d0500!important}
 .kaya{position:relative;background:#0a0808;color:#ffe9d6;padding:110px var(--k)}
 .kaya h2{font-stretch:54%;font-weight:760;font-size:clamp(52px,9vw,150px);letter-spacing:.012em;color:#ff7a2e}
@@ -64,5 +80,5 @@ h1{font:500 clamp(46px,7.9vw,128px)/.9 var(--ab);font-stretch:140%;letter-spacin
 @media (max-width:1000px){.gok-ic,.aile{grid-template-columns:minmax(0,1fr)}.turler,.akis{grid-column:1;grid-row:auto}.dortlu,.dortlu.uc{grid-template-columns:1fr 1fr}.karot{width:100%;height:440px}
   #sonda{left:0;width:24px;box-shadow:none}#sonda i{display:none}#sonda a{font-size:11px}#sonda a[aria-current]{font-size:13px}.katman{padding-left:36px}.gok,.yol,.kaya{padding-inline:20px}}
 @media (max-width:560px){.dortlu,.dortlu.uc{grid-template-columns:1fr}.turler div{grid-template-columns:1fr}.k-bas h2{font-size:10.6vw}.aile h3{font-size:7.4vw}h1{font-size:12.2vw}.karot a{padding:0 24px;font-size:18px}}
-.L1 :is(h2,h3){letter-spacing:-.015em}.L0 :is(h2,h3){letter-spacing:.012em}
+.L1 :is(h2,h3){letter-spacing:-.015em}.L0 :is(h2,h3){letter-spacing:.012em;color:#ff7a2e}
 .nok{position:relative}.nok::before{content:"";position:absolute;left:50%;top:.02em;width:max(.13em,3px);height:max(.12em,3px);translate:-50% 0;background:currentColor}
