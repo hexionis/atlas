@@ -1,0 +1,12 @@
+.git
+.gitignore
+.dockerignore
+.nojekyll
+.wrangler
+.assetsignore
+wrangler.jsonc
+Dockerfile
+nginx.conf
+README.md
+araclar
+node_modules
